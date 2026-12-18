@@ -19,7 +19,10 @@ MapReduce splits a large job into small map and reduce tasks and spreads them ac
 | **Approach** | A master with a FIFO job queue runs all map jobs, then all reduce jobs, over RPC. It pings a worker before each job, and after each job it looks for the files that job should have produced. Missing output means the job goes back in the queue. |
 | **Tests** | A job-queue test, a basic run, one failing worker, and a "many failures" run where two new workers join every second and each dies after 10 jobs. Each run pushes 100,000 numbers through 100 map jobs and 50 reduce jobs and checks every line of the output. |
 | **Stack** | Go, `net/rpc` over Unix sockets, goroutines and channels |
-| **Context** | Built in 2019 for a Hunter College capstone guided by MIT's 6.824 distributed-systems labs, then reworked in 2020. The test harness, RPC plumbing and worker follow the lab's starter code. The master, the job queue and the failure handling are mine. |
+| **Context** | Built in 2019 for my Hunter College capstone, supervised by Dr. Soumik Dey and guided by MIT's 6.824 distributed-systems labs, then reworked in 2020. The test harness, RPC plumbing and worker follow the lab's starter code. The master, the job queue and the failure handling are mine. |
+
+## How this repo was made
+I built this for my Hunter College capstone in 2019, supervised by Dr. Soumik Dey, and reworked it in 2020. The code is unchanged since. I wrote this README together with Claude in 2026.
 
 ## How it works
 ```mermaid
@@ -88,9 +91,6 @@ src/
 - Accept in-memory data structures as input instead of text files.
 - Use a heartbeat with a timeout instead of a ping before each job, so a worker that hangs mid-job is caught sooner.
 - Port the framework to C so it could be called from C, C++ and Python, which is where the original 2020 idea had the most value.
-
-## How this repo was made
-The code is unchanged from 2019 to 2020. I wrote this README together with Claude in 2026.
 
 ---
 <sub>Built by <b>Shane Lester</b>, data analytics director building AI products for pricing, billing and data quality. <a href="https://www.linkedin.com/in/shane-l">LinkedIn</a> · <a href="https://github.com/Shane-Lester100">GitHub</a></sub>
