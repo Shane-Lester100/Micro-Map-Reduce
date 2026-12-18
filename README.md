@@ -89,6 +89,9 @@ src/
 - Use a heartbeat with a timeout instead of a ping before each job, so a worker that hangs mid-job is caught sooner.
 - Port the framework to C so it could be called from C, C++ and Python, which is where the original 2020 idea had the most value.
 
+## How this repo was made
+The code is unchanged from 2019 to 2020. I wrote this README together with Claude in 2026.
+
 ---
 <sub>Built by <b>Shane Lester</b>, data analytics director building AI products for pricing, billing and data quality. <a href="https://www.linkedin.com/in/shane-l">LinkedIn</a> · <a href="https://github.com/Shane-Lester100">GitHub</a></sub>
 
